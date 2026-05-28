@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student GIS Control Panel</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Student GIS Control Panel</h1>
+        <p>Интерактивен панел за работа с GIS информация.</p>
+    </header>
+
+    <main>
+        <section class="welcome-section">
+            <h2>Въвеждане на име</h2>
+
+            <label for="studentName">Въведете вашето име:</label>
+            <input type="text" id="studentName" placeholder="Вашето име">
+
+            <button onclick="showGreeting()">Покажи съобщение</button>
+
+            <p id="greetingMessage"></p>
+        </section>
+
+        <section class="controls-section">
+            <h2>GIS контролен панел</h2>
+
+            <div class="button-group">
+                <button onclick="showPanel()">Покажи панел</button>
+                <button onclick="hidePanel()">Скрий панел</button>
+            </div>
+
+            <div id="gisPanel" class="hidden">
+                <div class="map-preview">
+                    <p>Тук ще се визуализира картата</p>
+                    <div class="map-line river"></div>
+                    <div class="map-line road"></div>
+                    <div class="map-point city-one"></div>
+                    <div class="map-point city-two"></div>
+                </div>
+
+                <div class="panel-info">
+                    <p id="layerInfo">Слой: Градове</p>
+                    <p id="scaleInfo">Мащаб: 1:50000</p>
+                </div>
+
+                <div class="button-group">
+                    <button onclick="changeLayer()">Смени слой</button>
+                    <button onclick="changeScale()">Смени мащаб</button>
+                    <button onclick="resetPanel()">Начално състояние</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Mini Project - Student GIS Control Panel</p>
+    </footer>
+
+</body>
+</html>
